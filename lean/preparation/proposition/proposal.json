@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Mixed-state exclusion is as in c6 (for every KD-real density matrix, KD-real Hermitian generator and KD-real Hermitian SLD, the QFI $\\mathrm{Tr}(\\rho L^2)$ is zero). (i) For every prime $p$, it holds for the coordinate basis and the Fourier basis $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$ of $\\mathbb C^{\\mathbb Z/p}$. (ii) For every dimension $d$, it holds for the coordinate basis and the columns of $U$ for Haar-almost every $U\\in U(d)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Complex Matrix MeasureTheory\nopen scoped ComplexOrder\n\n/-- Matrices are written in the standard coordinates of `ℂ^d`; an orthonormal basis is\ngiven by the columns of a unitary matrix.  Left KD symbol for bases `A = (a_x)`,\n`B = (b_k)` (columns of `a`, `b`):\n`S_C(x,k) = ⟨a_x, C b_k⟩ / ⟨a_x, b_k⟩` (source §1). -/\nnoncomputable def genSymbol {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) (x k : Fin d) : ℂ :=\n  (aᴴ * C * b) x k / (aᴴ * b) x k\n\n/-- KD-real: every symbol value is real (source §1). -/\ndef GenKDReal {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ x k, (genSymbol a b C x k).im = 0\n\n/-- SLD equation `(Lρ + ρL)/2 = i[ρ,X]` (source eq. (sld)). -/\ndef GenIsSLD {d : ℕ} (ρ X L : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (1 / 2 : ℂ) • (L * ρ + ρ * L) = I • (ρ * X - X * ρ)\n\n/-- Mixed-state exclusion for the pair of bases `(a,b)`: for every KD-real density\nmatrix `ρ`, KD-real Hermitian generator `X` and KD-real Hermitian SLD `L`,\nthe QFI `Tr(ρ L²)` vanishes (source §1, Corollaries 5–7). -/\ndef MixedExclusion {d : ℕ} (a b : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ ρ X L : Matrix (Fin d) (Fin d) ℂ,\n    ρ.PosSemidef → ρ.trace = 1 → GenKDReal a b ρ →\n    X.IsHermitian → GenKDReal a b X →\n    L.IsHermitian → GenKDReal a b L → GenIsSLD ρ X L →\n    (ρ * L * L).trace = 0\n\n/-- Fourier basis of `ℂ^{ℤ/pℤ}` (labels `0,…,p-1`): `b_k(x) = e^{2πi xk/p}/√p`. -/\nnoncomputable def fourierMat (p : ℕ) : Matrix (Fin p) (Fin p) ℂ :=\n  fun x k => Complex.exp (2 * Real.pi * I * ((x : ℕ) * (k : ℕ) : ℂ) / p) / (Real.sqrt p : ℂ)\n\ndef wishpool_target_prop : Prop :=\n  -- coordinate and Fourier bases of `ℂ^{ℤ/pℤ}`, `p` prime\n  (∀ p : ℕ, p.Prime → MixedExclusion (1 : Matrix (Fin p) (Fin p) ℂ) (fourierMat p)) ∧\n  -- Haar-almost every pair of bases: the exclusion depends only on the transition matrix,\n  -- so take `A` the coordinate basis and `B` the columns of a Haar-random unitary `U`.\n  -- Haar measure on the compact group `U(d)` is encoded as an arbitrary finite\n  -- left-invariant measure (all such are scalar multiples of Haar measure).\n  (∀ (d : ℕ) (μ : Measure (Matrix.unitaryGroup (Fin d) ℂ)),\n    IsFiniteMeasure μ → μ.IsMulLeftInvariant →\n    ∀ᵐ U ∂μ, MixedExclusion (1 : Matrix (Fin d) (Fin d) ℂ)\n      ((U : Matrix.unitaryGroup (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9b761465666b9764a002b5c7250b148172dc445a",
+  "reading": {
+    "en": {
+      "contribution": "The cited structure theorems describe the KD-real matrices for these bases: for prime cyclic Fourier bases they are spanned by coset and character projectors, and generically they are spanned by the two basis-diagonal algebras. Hence every KD-real density matrix lies in the real span treated in c5, which gives zero QFI. The Haar-a.e. statement holds off a measure-zero exceptional set (which includes bases with a zero overlap).",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (this note), by combining their c5 with results of De Bièvre, Langrenez and Radchenko (Ann. Henri Poincaré 2026) and of Langrenez, Salmon, De Bièvre, Thio, Long and Arvidsson-Shukur (arXiv:2405.17557).",
+      "motivation": "It shows that counterexamples need special, non-generic bases and do not occur in the most common prime-cyclic Fourier setting, which sharpens where the conjecture fails.",
+      "statement": "Mixed-state exclusion is as in c6 (for every KD-real density matrix, KD-real Hermitian generator and KD-real Hermitian SLD, the QFI $\\mathrm{Tr}(\\rho L^2)$ is zero). (i) For every prime $p$, it holds for the coordinate basis and the Fourier basis $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$ of $\\mathbb C^{\\mathbb Z/p}$. (ii) For every dimension $d$, it holds for the coordinate basis and the columns of $U$ for Haar-almost every $U\\in U(d)$.",
+      "title": "Exclusion for cyclic-prime Fourier bases and for Haar-almost every pair of bases"
+    },
+    "zh": {
+      "contribution": "所引用的结构定理刻画了这些基下的 KD 实矩阵:对素数循环 Fourier 基,它们由陪集与特征标投影张成;一般情形下由两个基的对角代数张成。因此每个 KD 实密度矩阵都落在 c5 处理的实张成中,从而 QFI 为零。Haar 几乎处处的结论在一个零测集之外成立(该集合包含有零重叠的基)。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang(本文)证明,结合其 c5 以及 De Bièvre、Langrenez 与 Radchenko(Ann. Henri Poincaré 2026)和 Langrenez、Salmon、De Bièvre、Thio、Long 与 Arvidsson-Shukur(arXiv:2405.17557)的结果。",
+      "motivation": "它表明反例需要特殊的非一般基,在最常见的素数循环 Fourier 情形中不会出现,从而精确界定了猜想失效的范围。",
+      "statement": "混合态排除性同 c6(对每个 KD 实密度矩阵、KD 实 Hermite 生成元与 KD 实 Hermite SLD,QFI $\\mathrm{Tr}(\\rho L^2)$ 为零)。(i) 对任意素数 $p$,它对 $\\mathbb C^{\\mathbb Z/p}$ 的坐标基与 Fourier 基 $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$ 成立。(ii) 对任意维数 $d$,对 Haar 几乎处处的 $U\\in U(d)$,它对坐标基与 $U$ 的各列所成的基成立。",
+      "title": "循环素数阶 Fourier 基及 Haar 几乎处处的基对的排除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-012545-97D2-ExclusionForCyclicPrimeFourierBasesAndForHaarAlmostEveryPairOfB",
+  "review_scope": {
+    "boundary_cases": "Singular states are included. In (ii), the measure-zero exceptional set includes transition matrices with a zero overlap.",
+    "correspondence": {
+      "conclusion": "Every KD-real density matrix with a KD-real Hermitian generator and a KD-real Hermitian SLD has zero QFI, in both settings.",
+      "correspondence": "fourierMat p has columns e^{2πixk/p}/√p, which is the Fourier basis of ℂ^{ℤ/p}. For every prime p, the statement asserts MixedExclusion for the pair (coordinate, Fourier), which matches the first sentence. The second conjunct gives exclusion for almost every transition matrix with respect to (any multiple of) Haar measure, in each fixed dimension d. That matches 'Haar-almost every pair of bases in any fixed finite dimension'.",
+      "definitions": "Mixed-state exclusion is as in c6. The Fourier basis of $\\mathbb C^{\\mathbb Z/p}$ is $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$. Haar measure is the invariant probability measure on the unitary group $U(d)$.",
+      "hypotheses": "$p$ prime for (i); none beyond the dimension for (ii).",
+      "reviewer": "site-review-o_8_7fH6JnQQ-8asUa7uUncp78_XEnJisowhjHaq25k",
+      "scope": "Original curated target direct-1e3572ee2906e115b43f4490 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Mixed-state exclusion is as in c6 (for every KD-real density matrix, KD-real Hermitian generator and KD-real Hermitian SLD, the QFI $\\mathrm{Tr}(\\rho L^2)$ is zero). (i) For every prime $p$, it holds for the coordinate basis and the Fourier basis $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$ of $\\mathbb C^{\\mathbb Z/p}$. (ii) For every dimension $d$, it holds for the coordinate basis and the columns of $U$ for Haar-almost every $U\\in U(d)$."
+    },
+    "dependencies": "De Bièvre–Langrenez–Radchenko, Theorems 3.1 and 4.1 (the KD-real space for Fourier bases of finite abelian groups is spanned by coset/character projectors). Langrenez et al., arXiv:2405.17557, Theorem 1 (7) (generic KD-real space). Corollary 5 (c5).",
+    "domains": "$p$ prime; $d\\in\\mathbb N$; $U\\in U(d)$.",
+    "nonvacuity": "$p=2,3,5,\\dots$ give instances. Haar measure on the compact group $U(d)$ is a nonzero finite left-invariant measure.",
+    "preparer": "site-publication-9b761465666b9764a002b5c7250b148172dc445a",
+    "reviewer": "site-review-o_8_7fH6JnQQ-8asUa7uUncp78_XEnJisowhjHaq25k",
+    "source_sha256": "895e0d2c3d508482f9ee5f2fe7b3f3375e431caba7a3fe9c63203be6bd910908",
+    "target_digest": "ab0b59df413d53eae56ec715778bf97c0ec71b867935f408a19d240598ab24ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 300–303",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note), by combining their c5 with results of De Bièvre, Langrenez and Radchenko (Ann. Henri Poincaré 2026) and of Langrenez, Salmon, De Bièvre, Thio, Long and Arvidsson-Shukur (arXiv:2405.17557).",
+    "revision": "9b761465666b9764a002b5c7250b148172dc445a",
+    "sha256": "895e0d2c3d508482f9ee5f2fe7b3f3375e431caba7a3fe9c63203be6bd910908"
+  },
+  "source_digest": "895e0d2c3d508482f9ee5f2fe7b3f3375e431caba7a3fe9c63203be6bd910908",
+  "sources": {
+    "README.md": {
+      "sha256": "895e0d2c3d508482f9ee5f2fe7b3f3375e431caba7a3fe9c63203be6bd910908"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Complex Matrix MeasureTheory\nopen scoped ComplexOrder\n\n/-- Matrices are written in the standard coordinates of `ℂ^d`; an orthonormal basis is\ngiven by the columns of a unitary matrix.  Left KD symbol for bases `A = (a_x)`,\n`B = (b_k)` (columns of `a`, `b`):\n`S_C(x,k) = ⟨a_x, C b_k⟩ / ⟨a_x, b_k⟩` (source §1). -/\nnoncomputable def genSymbol {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) (x k : Fin d) : ℂ :=\n  (aᴴ * C * b) x k / (aᴴ * b) x k\n\n/-- KD-real: every symbol value is real (source §1). -/\ndef GenKDReal {d : ℕ} (a b C : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ x k, (genSymbol a b C x k).im = 0\n\n/-- SLD equation `(Lρ + ρL)/2 = i[ρ,X]` (source eq. (sld)). -/\ndef GenIsSLD {d : ℕ} (ρ X L : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (1 / 2 : ℂ) • (L * ρ + ρ * L) = I • (ρ * X - X * ρ)\n\n/-- Mixed-state exclusion for the pair of bases `(a,b)`: for every KD-real density\nmatrix `ρ`, KD-real Hermitian generator `X` and KD-real Hermitian SLD `L`,\nthe QFI `Tr(ρ L²)` vanishes (source §1, Corollaries 5–7). -/\ndef MixedExclusion {d : ℕ} (a b : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ ρ X L : Matrix (Fin d) (Fin d) ℂ,\n    ρ.PosSemidef → ρ.trace = 1 → GenKDReal a b ρ →\n    X.IsHermitian → GenKDReal a b X →\n    L.IsHermitian → GenKDReal a b L → GenIsSLD ρ X L →\n    (ρ * L * L).trace = 0\n\n/-- Fourier basis of `ℂ^{ℤ/pℤ}` (labels `0,…,p-1`): `b_k(x) = e^{2πi xk/p}/√p`. -/\nnoncomputable def fourierMat (p : ℕ) : Matrix (Fin p) (Fin p) ℂ :=\n  fun x k => Complex.exp (2 * Real.pi * I * ((x : ℕ) * (k : ℕ) : ℂ) / p) / (Real.sqrt p : ℂ)\n\ndef wishpool_target_prop : Prop :=\n  -- coordinate and Fourier bases of `ℂ^{ℤ/pℤ}`, `p` prime\n  (∀ p : ℕ, p.Prime → MixedExclusion (1 : Matrix (Fin p) (Fin p) ℂ) (fourierMat p)) ∧\n  -- Haar-almost every pair of bases: the exclusion depends only on the transition matrix,\n  -- so take `A` the coordinate basis and `B` the columns of a Haar-random unitary `U`.\n  -- Haar measure on the compact group `U(d)` is encoded as an arbitrary finite\n  -- left-invariant measure (all such are scalar multiples of Haar measure).\n  (∀ (d : ℕ) (μ : Measure (Matrix.unitaryGroup (Fin d) ℂ)),\n    IsFiniteMeasure μ → μ.IsMulLeftInvariant →\n    ∀ᵐ U ∂μ, MixedExclusion (1 : Matrix (Fin d) (Fin d) ℂ)\n      ((U : Matrix.unitaryGroup (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ))\n",
+    "state": "preparing",
+    "target_digest": "ab0b59df413d53eae56ec715778bf97c0ec71b867935f408a19d240598ab24ba"
+  },
+  "target_id": "proposition"
+}

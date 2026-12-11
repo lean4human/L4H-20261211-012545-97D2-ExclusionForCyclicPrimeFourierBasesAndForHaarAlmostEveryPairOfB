@@ -24,6 +24,30 @@
           "value": "它表明反例需要特殊的非一般基,在最常见的素数循环 Fourier 情形中不会出现,从而精确界定了猜想失效的范围。\n\n所引用的结构定理刻画了这些基下的 KD 实矩阵:对素数循环 Fourier 基,它们由陪集与特征标投影张成;一般情形下由两个基的对角代数张成。因此每个 KD 实密度矩阵都落在 c5 处理的实张成中,从而 QFI 为零。Haar 几乎处处的结论在一个零测集之外成立(该集合包含有零重叠的基)。"
         }
       },
+      "review": {
+        "boundary_cases": "Singular states are included. In (ii), the measure-zero exceptional set includes transition matrices with a zero overlap.",
+        "correspondence": {
+          "conclusion": "Every KD-real density matrix with a KD-real Hermitian generator and a KD-real Hermitian SLD has zero QFI, in both settings.",
+          "correspondence": "fourierMat p has columns e^{2πixk/p}/√p, which is the Fourier basis of ℂ^{ℤ/p}. For every prime p, the statement asserts MixedExclusion for the pair (coordinate, Fourier), which matches the first sentence. The second conjunct gives exclusion for almost every transition matrix with respect to (any multiple of) Haar measure, in each fixed dimension d. That matches 'Haar-almost every pair of bases in any fixed finite dimension'.",
+          "definitions": "Mixed-state exclusion is as in c6. The Fourier basis of $\\mathbb C^{\\mathbb Z/p}$ is $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$. Haar measure is the invariant probability measure on the unitary group $U(d)$.",
+          "hypotheses": "$p$ prime for (i); none beyond the dimension for (ii).",
+          "reviewer": "site-review-o_8_7fH6JnQQ-8asUa7uUncp78_XEnJisowhjHaq25k",
+          "scope": "Original curated target direct-1e3572ee2906e115b43f4490 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Mixed-state exclusion is as in c6 (for every KD-real density matrix, KD-real Hermitian generator and KD-real Hermitian SLD, the QFI $\\mathrm{Tr}(\\rho L^2)$ is zero). (i) For every prime $p$, it holds for the coordinate basis and the Fourier basis $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$ of $\\mathbb C^{\\mathbb Z/p}$. (ii) For every dimension $d$, it holds for the coordinate basis and the columns of $U$ for Haar-almost every $U\\in U(d)$."
+        },
+        "dependencies": "De Bièvre–Langrenez–Radchenko, Theorems 3.1 and 4.1 (the KD-real space for Fourier bases of finite abelian groups is spanned by coset/character projectors). Langrenez et al., arXiv:2405.17557, Theorem 1 (7) (generic KD-real space). Corollary 5 (c5).",
+        "domains": "$p$ prime; $d\\in\\mathbb N$; $U\\in U(d)$.",
+        "evidence": {
+          "audit_sha256": "41cd60072dd22aaa65be3ee4496c5badb689cf2eda959b33a4771956fcd036d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e941953f4baf6985161c6de689c24e2c23c09739bfa88adc107f987702879ed"
+        },
+        "nonvacuity": "$p=2,3,5,\\dots$ give instances. Haar measure on the compact group $U(d)$ is a nonzero finite left-invariant measure.",
+        "preparer": "site-publication-9b761465666b9764a002b5c7250b148172dc445a",
+        "reviewer": "site-review-o_8_7fH6JnQQ-8asUa7uUncp78_XEnJisowhjHaq25k",
+        "source_sha256": "895e0d2c3d508482f9ee5f2fe7b3f3375e431caba7a3fe9c63203be6bd910908",
+        "target_digest": "ab0b59df413d53eae56ec715778bf97c0ec71b867935f408a19d240598ab24ba"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "9b761465666b9764a002b5c7250b148172dc445a",
         "sha256": "895e0d2c3d508482f9ee5f2fe7b3f3375e431caba7a3fe9c63203be6bd910908"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab0b59df413d53eae56ec715778bf97c0ec71b867935f408a19d240598ab24ba"
     }
   }
