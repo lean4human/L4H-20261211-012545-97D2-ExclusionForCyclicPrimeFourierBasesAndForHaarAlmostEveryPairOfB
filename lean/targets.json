@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-012545-97D2-ExclusionForCyclicPrimeFourierBasesAndForHaarAlmostEveryPairOfB",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Mixed-state exclusion is as in c6 (for every KD-real density matrix, KD-real Hermitian generator and KD-real Hermitian SLD, the QFI $\\mathrm{Tr}(\\rho L^2)$ is zero). (i) For every prime $p$, it holds for the coordinate basis and the Fourier basis $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$ of $\\mathbb C^{\\mathbb Z/p}$. (ii) For every dimension $d$, it holds for the coordinate basis and the columns of $U$ for Haar-almost every $U\\in U(d)$.",
+          "title": "Exclusion for cyclic-prime Fourier bases and for Haar-almost every pair of bases",
+          "value": "It shows that counterexamples need special, non-generic bases and do not occur in the most common prime-cyclic Fourier setting, which sharpens where the conjecture fails.\n\nThe cited structure theorems describe the KD-real matrices for these bases: for prime cyclic Fourier bases they are spanned by coset and character projectors, and generically they are spanned by the two basis-diagonal algebras. Hence every KD-real density matrix lies in the real span treated in c5, which gives zero QFI. The Haar-a.e. statement holds off a measure-zero exceptional set (which includes bases with a zero overlap)."
+        },
+        "zh": {
+          "statement": "混合态排除性同 c6(对每个 KD 实密度矩阵、KD 实 Hermite 生成元与 KD 实 Hermite SLD,QFI $\\mathrm{Tr}(\\rho L^2)$ 为零)。(i) 对任意素数 $p$,它对 $\\mathbb C^{\\mathbb Z/p}$ 的坐标基与 Fourier 基 $b_k(x)=e^{2\\pi ixk/p}/\\sqrt p$ 成立。(ii) 对任意维数 $d$,对 Haar 几乎处处的 $U\\in U(d)$,它对坐标基与 $U$ 的各列所成的基成立。",
+          "title": "循环素数阶 Fourier 基及 Haar 几乎处处的基对的排除性",
+          "value": "它表明反例需要特殊的非一般基,在最常见的素数循环 Fourier 情形中不会出现,从而精确界定了猜想失效的范围。\n\n所引用的结构定理刻画了这些基下的 KD 实矩阵:对素数循环 Fourier 基,它们由陪集与特征标投影张成;一般情形下由两个基的对角代数张成。因此每个 KD 实密度矩阵都落在 c5 处理的实张成中,从而 QFI 为零。Haar 几乎处处的结论在一个零测集之外成立(该集合包含有零重叠的基)。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 300–303",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (this note), by combining their c5 with results of De Bièvre, Langrenez and Radchenko (Ann. Henri Poincaré 2026) and of Langrenez, Salmon, De Bièvre, Thio, Long and Arvidsson-Shukur (arXiv:2405.17557).",
+        "revision": "9b761465666b9764a002b5c7250b148172dc445a",
+        "sha256": "895e0d2c3d508482f9ee5f2fe7b3f3375e431caba7a3fe9c63203be6bd910908"
+      },
+      "state": "preparing",
+      "target_digest": "ab0b59df413d53eae56ec715778bf97c0ec71b867935f408a19d240598ab24ba"
+    }
+  }
 }
